@@ -1,0 +1,15 @@
+alpine-base
+erofs-utils
+eza
+util-linux
+usbutils
+i2c-tools
+libgpiod
+rsync
+openssh-client-default
+logrotate
+tzdata
+ethtool
+iwd
+iwd-openrc
+wireless-regdb

@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+
+name="ota-updater"
+description="OTA Updater Service"
+
+depend() {
+	need localmount
+	after wlan net-online
+}
+
+start() {
+	ebegin "Starting ota-updater"
+	(
+		/usr/local/bin/ota-updater.sh
+	) >> /var/log/ota-updater.log 2>&1 &
+	eend 0
+}

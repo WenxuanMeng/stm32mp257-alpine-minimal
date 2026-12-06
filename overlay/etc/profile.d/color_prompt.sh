@@ -1,0 +1,1 @@
+/etc/profile.d/color_prompt.sh.disabled

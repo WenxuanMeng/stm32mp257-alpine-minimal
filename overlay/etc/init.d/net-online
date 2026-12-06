@@ -1,0 +1,51 @@
+#!/sbin/openrc-run
+
+name="net-online"
+description="Bring up eth0 or usb0 once when booting"
+
+depend() {
+    need localmount
+    before iwd wlan
+}
+
+start ()
+{
+	ebegin "Bringing network online"
+
+    # Try eth0 first
+    einfo "Attempting DHCP on eth0..."
+    if ip link set eth0 up >/dev/null 2>&1; then
+        # Check if cable is plugged in
+        sleep 0.2
+        if [ "$(cat /sys/class/net/eth0/carrier 2>/dev/null)" = "1" ]; then
+            if udhcpc -i eth0 -t 8 -T 5 -n -q -f; then
+                eend 0
+                return 0
+            fi
+            ewarn "DHCP failed on eth0"
+        else
+            ewarn "No carrier detected on eth0, skipping DHCP"
+        fi
+    else
+        ewarn "Could not bring up eth0"
+    fi
+
+    # Fallback to usb0
+    einfo "Attempting DHCP on usb0..."
+    # Small delay to allow usb0 gadget to initialize if it's just been plugged or powered
+    sleep 2
+    if ip link set usb0 up >/dev/null 2>&1; then
+        if udhcpc -i usb0 -t 8 -T 5 -n -q -f; then
+            eend 0
+            return 0
+        fi
+        ewarn "DHCP failed on usb0"
+    else
+        ewarn "Could not bring up usb0"
+    fi
+
+    sleep 2
+
+    eend 1
+    return 1
+}

@@ -1,0 +1,21 @@
+# /etc/fstab: static file system information.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+
+# Root is handled by kernel/bootloader, but can be listed for clarity or remount options
+# /dev/root       /               ext4    ro,noatime      0       1
+
+# RAM filesystems (Minimize writes to flash)
+tmpfs           /tmp            tmpfs   defaults,nosuid,nodev,size=64M 0 0
+tmpfs           /run            tmpfs   defaults,nosuid,nodev,size=32M 0 0
+tmpfs           /var/tmp        tmpfs   defaults,nosuid,nodev,size=32M 0 0
+
+# /var/run is often a symlink to /run in modern systems, but if not:
+# tmpfs           /var/run        tmpfs   defaults,nosuid,nodev,mode=0755 0 0
+
+# /var/lock is often a symlink to /run/lock
+# tmpfs           /var/lock       tmpfs   defaults,nosuid,nodev,mode=0755 0 0
+
+# Pseudo filesystems
+proc            /proc           proc    defaults        0 0
+sysfs           /sys            sysfs   defaults        0 0

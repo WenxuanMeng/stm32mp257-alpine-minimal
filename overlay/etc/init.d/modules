@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+
+# Copyright (c) Natanael Copa
+# This code is licensed under BSD-2-Clause
+
+description="Loads a user defined list of kernel modules."
+
+depend()
+{
+	keyword -openvz -prefix -vserver -lxc
+}
+
+start() {
+	eend 0
+}
+

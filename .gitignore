@@ -1,0 +1,12 @@
+/linux*
+/output
+/rootfs
+/apk-tools
+/rootfs*
+/tools/tmp
+.vscode-ctags
+.*.dtsi
+.*.tmp
+.*.pre
+.*.yaml
+.*.cmd

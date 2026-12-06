@@ -1,0 +1,16 @@
+alias l='eza -xF --color=auto --group-directories-first'
+alias la='eza -axF --color=auto --group-directories-first'
+
+alias ll='eza -lM@F --color=auto --group-directories-first --time-style="+%y/%m/%d %H:%M" --no-git --smart-group'
+alias lla='eza -laM@F --color=auto --group-directories-first --time-style="+%y/%m/%d %H:%M" --no-git --smart-group'
+alias lls='eza -lHM@F --color=auto --group-directories-first --time-style="+%y/%m/%d %H:%M" --no-git --total-size --smart-group'
+alias llsa='eza -laHM@F --color=auto --group-directories-first --time-style="+%y/%m/%d %H:%M" --no-git --total-size --smart-group'
+
+alias lt='eza -TF --color=auto --group-directories-first -L2'
+alias lta='eza -aTF --color=auto --group-directories-first -L2'
+alias lt3='eza -TF --color=auto --group-directories-first -L3'
+alias lt3a='eza -aTF --color=auto --group-directories-first -L3'
+alias lt4='eza -TF --color=auto --group-directories-first -L4'
+alias lt4a='eza -aTF --color=auto --group-directories-first -L4'
+alias lt5='eza -TF --color=auto --group-directories-first -L5'
+alias lt5a='eza -aTF --color=auto --group-directories-first -L5'

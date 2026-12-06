@@ -1,0 +1,41 @@
+#!/sbin/openrc-run
+description="Sets hostname, machine-id, hosts, and others"
+
+depend()
+{
+	before net wlan syslog loopback lo networking net-online ntp-client iwd
+    # provide machine-id  # 此行会导致与实服务文件 /etc/init.d/machine-id 冲突
+    need sysfs localmount
+	keyword -docker -podman -lxc -prefix -systemd-nspawn -wsl
+}
+
+start()
+{
+    ebegin "Generating hardware-based identity"
+
+    # 使用临时文件处理二进制数据，确保 \0 不被截断
+    local SOM_TMP="/tmp/som_sn.bin"
+    local CPU_TMP="/tmp/cpu_id.bin"
+    
+    # 1. 读取到文件
+    dd if="/sys/class/i2c-adapter/i2c-0/0-0050/eeprom" of=$SOM_TMP bs=1 skip=52 count=19 2>/dev/null
+    dd if="/sys/bus/nvmem/devices/stm32-romem0/nvmem" of=$CPU_TMP bs=1 skip=20 count=12 2>/dev/null
+
+    # 3. 计算 MD5 (直接对文件操作，无视 \0)
+    local MID=$(cat "$SOM_TMP" "$CPU_TMP" | md5sum | cut -d' ' -f1)
+    echo "$MID" > /root/machine-id
+
+    # 5. Generate Hostname
+    # Last 8 chars of machine-id
+    local HN_SUFFIX=$(printf "%s" "$MID" | tail -c 8)
+    local HN="stm32mp-$HN_SUFFIX"
+    echo "$HN" > /root/hostname
+    hostname "$HN"
+
+    # 6. Generate hosts
+    {
+        echo "::1         $HN localhost localhost.localdomain"
+    } > /root/hosts
+
+    eend 0
+}

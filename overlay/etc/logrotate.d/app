@@ -1,0 +1,9 @@
+/var/log/dmesg
+/var/log/messages
+/var/log/ota-updater.log
+/var/log/time-get.log
+{
+	missingok
+	notifempty
+	delaycompress
+}

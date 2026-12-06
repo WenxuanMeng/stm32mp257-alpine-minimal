@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+# This service is replaced by /etc/init.d/hostname
+# which generates machine-id based on hardware ID.
+
+description="Dummy machine-id service to prevent default generation"
+
+depend() {
+    need hostname
+}
+
+start() {
+    return 0
+}

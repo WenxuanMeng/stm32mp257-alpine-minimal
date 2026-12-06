@@ -1,0 +1,19 @@
+#!/sbin/openrc-run
+
+name="time-get"
+description="Time sync service"
+
+depend() {
+	need localmount
+	after wlan net-online
+}
+
+start() {
+	ebegin "Starting time-get"
+	(
+		if ntpd -d -n -q -N; then
+			hwclock -w --noadjfile --utc
+		fi
+	) >> /var/log/time-get.log 2>&1 &
+	eend 0
+}
